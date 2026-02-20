@@ -1,0 +1,187 @@
+local _call5 = game:GetService('RunService')
+local _call7 = game:GetService('UserInputService')
+local _call9 = game:GetService('TweenService')
+local _call11 = game:GetService('Workspace')
+local _LocalPlayer12 = game:GetService('Players').LocalPlayer
+local _call14 = Color3.fromRGB(0, 255, 230)
+local _call18 = Color3.fromRGB(25, 45, 45)
+local _call29 = Instance.new('ScreenGui', _LocalPlayer12.PlayerGui)
+
+_call29.Name = 'CloudHub_Crusty'
+_call29.ResetOnSpawn = false
+
+local _call31 = Instance.new('Frame', _call29)
+
+_call31.Size = UDim2.new(0, 250, 0, 150)
+_call31.Position = UDim2.new(0.5, -125, 0.5, -75)
+_call31.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+_call31.BackgroundTransparency = 0.1
+
+local _call37 = Instance.new('UICorner', _call31)
+
+_call37.CornerRadius = UDim.new(0, 18)
+
+local _call41 = Instance.new('UIStroke', _call31)
+
+_call41.Color = _call14
+_call41.Thickness = 2.5
+
+_call31.InputBegan:Connect(function(_45, _45_2, _45_3, _45_4)
+    local _ = _45.UserInputType == Enum.UserInputType.MouseButton1
+end)
+_call7.InputChanged:Connect(function(_53, _53_2)
+    local _ = _53.UserInputType == Enum.UserInputType.MouseMovement
+end)
+_call5.RenderStepped:Connect(function(_61, _61_2) end)
+_call7.InputEnded:Connect(function(_65, _65_2, _65_3) end)
+
+local _call67 = Instance.new('TextLabel', _call31)
+
+_call67.Size = UDim2.new(1, 0, 0, 50)
+_call67.Text = 'CLOUD HUB'
+_call67.TextColor3 = _call14
+_call67.Font = Enum.Font.Michroma
+_call67.TextSize = 16
+_call67.BackgroundTransparency = 1
+
+local _call73 = Instance.new('TextButton', _call31)
+
+_call73.Size = UDim2.new(0.85, 0, 0, 45)
+_call73.Position = UDim2.new(0.075, 0, 0, 55)
+_call73.BackgroundColor3 = _call18
+_call73.Text = 'ANTI-RAGDOLL'
+_call73.TextColor3 = Color3.fromRGB(255, 255, 255)
+_call73.Font = Enum.Font.GothamBlack
+_call73.TextSize = 11
+_call73.AutoButtonColor = false
+
+local _call81 = Instance.new('UICorner', _call73)
+
+_call81.CornerRadius = UDim.new(0, 10)
+
+local _call85 = Instance.new('Frame', _call73)
+
+_call85.Size = UDim2.new(0, 10, 0, 10)
+_call85.Position = UDim2.new(1, -20, 0.5, -5)
+_call85.BackgroundColor3 = Color3.fromRGB(255, 95, 87)
+
+local _call91 = Instance.new('UICorner', _call85)
+
+_call91.CornerRadius = UDim.new(1, 0)
+
+local _call95 = Instance.new('TextLabel', _call31)
+
+_call95.Size = UDim2.new(1, 0, 0, 30)
+_call95.Position = UDim2.new(0, 0, 1, -35)
+_call95.Text = 'discord.gg/cUBuPazCZe'
+_call95.TextColor3 = _call14
+_call95.TextTransparency = 0.5
+_call95.Font = Enum.Font.GothamBold
+_call95.TextSize = 9
+_call95.BackgroundTransparency = 1
+
+_call73.MouseButton1Click:Connect(function(_105)
+    _call85.BackgroundColor3 = Color3.fromRGB(40, 200, 64)
+
+    local _Character106 = _LocalPlayer12.Character
+    local _call108 = _Character106:WaitForChild('Humanoid')
+
+    _Character106:WaitForChild('HumanoidRootPart')
+
+    local _ = _call11.CurrentCamera
+    local _call113 = _call108:WaitForChild('Animator')
+
+    Vector3.new(0, 0, 0)
+    _call108.StateChanged:Connect(function(_119, _119_2, _119_3, _119_4, _119_5)
+        local _call121 = _call108:GetState()
+        local _ = _call121 == Enum.HumanoidStateType.Physics
+        local _ = _call121 == Enum.HumanoidStateType.Ragdoll
+        local _ = _call121 == Enum.HumanoidStateType.FallingDown
+        local _ = _call121 == Enum.HumanoidStateType.GettingUp
+    end)
+    _call5.Heartbeat:Connect(function(_137)
+        local _call139 = _call108:GetState()
+        local _ = _call139 == Enum.HumanoidStateType.Physics
+        local _ = _call139 == Enum.HumanoidStateType.Ragdoll
+        local _ = _call139 == Enum.HumanoidStateType.FallingDown
+        local _ = _call139 == Enum.HumanoidStateType.GettingUp
+    end)
+    _Character106.DescendantAdded:Connect(function(_155, _155_2)
+        local _call157 = _call108:GetState()
+        local _ = _call157 == Enum.HumanoidStateType.Physics
+        local _ = _call157 == Enum.HumanoidStateType.Ragdoll
+        local _ = _call157 == Enum.HumanoidStateType.FallingDown
+        local _ = _call157 == Enum.HumanoidStateType.GettingUp
+    end)
+    require(_LocalPlayer12:WaitForChild('PlayerScripts'):WaitForChild('PlayerModule')):GetControls():Enable()
+
+    for _181, _181_2 in pairs(_Character106:GetDescendants())do
+        _181_2:IsA('BallSocketConstraint')
+        _181_2:Destroy()
+    end
+    for _188, _188_2 in pairs(_call113:GetPlayingAnimationTracks())do
+        local _ = _188_2.Animation
+
+        _188_2.Animation.Name:lower():find('rag')
+        _188_2:Stop(0)
+    end
+
+    _LocalPlayer12.CharacterAdded:Connect(function(_201, _201_2, _201_3, _201_4)
+        task.wait(0.5)
+
+        local _Character202 = _LocalPlayer12.Character
+        local _call204 = _Character202:WaitForChild('Humanoid')
+
+        _Character202:WaitForChild('HumanoidRootPart')
+
+        local _ = _call11.CurrentCamera
+        local _call209 = _call204:WaitForChild('Animator')
+
+        Vector3.new(0, 0, 0)
+        _call204.StateChanged:Connect(function(_215, _215_2, _215_3, _215_4, _215_5)
+            local _call217 = _call204:GetState()
+            local _ = _call217 == Enum.HumanoidStateType.Physics
+            local _ = _call217 == Enum.HumanoidStateType.Ragdoll
+            local _ = _call217 == Enum.HumanoidStateType.FallingDown
+            local _ = _call217 == Enum.HumanoidStateType.GettingUp
+        end)
+        _call5.Heartbeat:Connect(function(_233)
+            local _call235 = _call204:GetState()
+            local _ = _call235 == Enum.HumanoidStateType.Physics
+            local _ = _call235 == Enum.HumanoidStateType.Ragdoll
+            local _ = _call235 == Enum.HumanoidStateType.FallingDown
+            local _ = _call235 == Enum.HumanoidStateType.GettingUp
+        end)
+        _Character202.DescendantAdded:Connect(function(_251, _251_2)
+            local _call253 = _call204:GetState()
+            local _ = _call253 == Enum.HumanoidStateType.Physics
+            local _ = _call253 == Enum.HumanoidStateType.Ragdoll
+            local _ = _call253 == Enum.HumanoidStateType.FallingDown
+            local _ = _call253 == Enum.HumanoidStateType.GettingUp
+        end)
+        require(_LocalPlayer12:WaitForChild('PlayerScripts'):WaitForChild('PlayerModule')):GetControls():Enable()
+
+        for _277, _277_2 in pairs(_Character202:GetDescendants())do
+            _277_2:IsA('BallSocketConstraint')
+            _277_2:Destroy()
+        end
+        for _284, _284_2 in pairs(_call209:GetPlayingAnimationTracks())do
+            local _ = _284_2.Animation
+
+            _284_2.Animation.Name:lower():find('rag')
+            _284_2:Stop(0)
+        end
+    end)
+end)
+_call73.MouseEnter:Connect(function(_297)
+    local _call301 = _call9:Create(_call73, TweenInfo.new(0.2), {
+        BackgroundColor3 = Color3.fromRGB(40, 70, 70),
+    })
+
+    _call301:Play()
+end)
+_call73.MouseLeave:Connect(function(_307)
+    local _call311 = _call9:Create(_call73, TweenInfo.new(0.2), {BackgroundColor3 = _call18})
+
+    _call311:Play()
+end)
